@@ -7,6 +7,11 @@ on:
   pull_request:
     branches: [ main ]
 
+# Explicit GITHUB_TOKEN permissions: the org default becomes read-only (zero-trust step 15). Checkout only;
+# release-ubuntu, which runs on tags, asks for contents: write itself.
+permissions:
+  contents: read
+
 jobs:
   build-ubuntu:
     runs-on: ubuntu-latest
@@ -58,6 +63,8 @@ jobs:
 
   release-ubuntu:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: write  # marvinpinto/action-automatic-releases uploads the release asset
 
     needs: build-ubuntu
     runs-on: ubuntu-latest

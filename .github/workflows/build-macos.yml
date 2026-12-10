@@ -7,6 +7,10 @@ on:
   pull_request:
     branches: [ main ]
 
+# Explicit GITHUB_TOKEN permissions: the org default becomes read-only (zero-trust step 15). Checkout only.
+permissions:
+  contents: read
+
 jobs:
   build-macos:
     runs-on: macos-latest
